@@ -1,4 +1,16 @@
-It's simple to tie adapters for new Chat applications or SMS third-parties into Houston::Conversations, though. When you receive a message via the new service, pass it to `Houston::Conversations.hear`.
+Houston::Conversations can easily be extended to allow Houston to communicate through other platforms.
+
+### Hear
+
+Whenever you receive a message via the new service, pass an object representing the message to `Houston::Conversations.hear`. Your object should respond to:
+
+  1. `to_s` — with the text of the message
+  2. `channel` — with an object that represents where the message was heard; `channel` should respond to `reply` and provide a way for Houston to communicate back to the user
+  3. `sender` — with an object identifying the sender of the message
+
+Your message object may also respond to `contexts` and return an array of symbols describing the contexts where the message was heard.
+
+### Example
 
 Here's a very simple client that would you let converse with Houston from the commandline:
 
